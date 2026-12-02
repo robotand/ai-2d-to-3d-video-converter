@@ -4,20 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>AI 2D to 3D Video Converter for Windows | Vistora AI 3D</title>
-  <meta name="description" content="Vistora AI 3D Converter Pro is an AI 2D to 3D video converter for Windows. Convert 2D video to Half-OU, Full-OU, Half-SBS and Full-SBS locally on your NVIDIA GPU PC.">
-  <meta name="keywords" content="2D to 3D converter, AI 2D to 3D video converter, 2D video to 3D converter, AI 3D converter, Half-OU, Full-OU, Half-SBS, Full-SBS, VR headset, 3D projector, 3D TV, Windows NVIDIA GPU">
+  <title>AI 2D to 3D Video Converter for Windows &amp; Linux | Vistora AI 3D</title>
+  <meta name="description" content="Vistora AI 3D Converter Pro is an AI 2D to 3D video converter for Windows and Linux. Convert 2D video to Half-OU, Full-OU, Half-SBS and Full-SBS locally on your NVIDIA GPU PC.">
+  <meta name="keywords" content="2D to 3D converter, AI 2D to 3D video converter, 2D video to 3D converter, AI 3D converter, Half-OU, Full-OU, Half-SBS, Full-SBS, VR headset, 3D projector, 3D TV, Windows Linux NVIDIA GPU">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#030711">
 
   <link rel="canonical" href="https://robotand.github.io/ai-2d-to-3d-video-converter/">
   <link rel="icon" href="assets/favicon.png">
 
-  <meta property="og:title" content="AI 2D to 3D Video Converter for Windows | Vistora AI 3D">
-  <meta property="og:description" content="Convert 2D video into stereoscopic 3D locally on your Windows PC with an NVIDIA GPU. Free Trial available.">
+  <meta property="og:title" content="AI 2D to 3D Video Converter for Windows &amp; Linux | Vistora AI 3D">
+  <meta property="og:description" content="Convert 2D video into stereoscopic 3D locally on your Windows or Linux PC with an NVIDIA GPU. Free Trial available.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://robotand.github.io/ai-2d-to-3d-video-converter/">
-  <meta property="og:image" content="https://robotand.github.io/ai-2d-to-3d-video-converter/assets/og-image.jpg">
+  <meta property="og:image" content="https://robotand.github.io/ai-2d-to-3d-video-converter/assets/vistora-v018-thumbnail.jpg">
   <meta property="og:image:alt" content="Vistora AI 3D video converter">
   <meta name="twitter:card" content="summary_large_image">
 
@@ -398,8 +398,8 @@
     .demo-preview img{
       width:100%;
       display:block;
-      opacity:.76;
-      transform:scale(1.02);
+      opacity:1;
+      transform:none;
     }
 
     .demo-preview:after{
@@ -544,7 +544,10 @@
       margin-top:8px;
     }
 
-    .price-card .btn{margin-top:auto;align-self:flex-start}
+    .price-card .btn{margin-top:12px;align-self:flex-start}
+    .price-card .list{margin-bottom:18px}
+    .price-card .btn:first-of-type{margin-top:auto}
+    .hero-actions .btn{white-space:normal;text-align:center}
 
     .requirements{
       grid-template-columns:1fr 1fr;
@@ -661,29 +664,33 @@
   </style>
 
   <script type="application/ld+json">
-  {
-    "@context":"https://schema.org",
-    "@type":"SoftwareApplication",
-    "name":"Vistora AI 3D Converter Pro",
-    "applicationCategory":"MultimediaApplication",
-    "operatingSystem":"Windows 10, Windows 11",
-    "url":"https://robotand.github.io/ai-2d-to-3d-video-converter/",
-    "downloadUrl":"https://github.com/robotand/ai-2d-to-3d-video-converter/releases/download/v0.17a-beta/VistoraAI3D_Pro_Setup_v0.17A_RC_FullAuto.exe",
-    "description":"AI 2D to 3D video converter for Windows. Converts 2D video to Half-OU, Full-OU, Half-SBS and Full-SBS locally on a Windows PC with an NVIDIA GPU.",
-    "softwareRequirements":"Windows 10 or Windows 11; NVIDIA GPU recommended; recent NVIDIA driver; SSD recommended.",
-    "featureList":[
-      "Local AI video processing",
-      "Half-OU output",
-      "Full-OU output",
-      "Half-SBS output",
-      "Full-SBS output",
-      "Free Trial",
-      "Downloadable Half-SBS 3D sample"
+{
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Vistora AI 3D Converter Pro",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Windows 10, Windows 11, Linux (Fedora tested)",
+    "url": "https://robotand.github.io/ai-2d-to-3d-video-converter/",
+    "downloadUrl": [
+        "https://github.com/robotand/ai-2d-to-3d-video-converter/releases/download/v0.18-beta/VistoraAI3D_Pro_Setup_v0.18_Beta_Fix2.exe",
+        "https://github.com/robotand/ai-2d-to-3d-video-converter/releases/download/v0.18-beta/VistoraAI3D_Pro_v0.18_Linux.zip"
     ],
-    "sameAs":[
-      "https://www.youtube.com/@VistoraAI3D"
-    ]
-  }
+    "description": "AI 2D to 3D video converter for Windows and Linux. Local NVIDIA GPU processing with Half-OU, Full-OU, Half-SBS and Full-SBS output.",
+    "softwareRequirements": "Compatible NVIDIA GPU and driver with CUDA 12.1 support; SSD recommended; internet for initial setup.",
+    "featureList": [
+        "Local AI video processing",
+        "Half-OU output",
+        "Full-OU output",
+        "Half-SBS output",
+        "Full-SBS output",
+        "Free Trial",
+        "Downloadable Half-SBS 3D sample"
+    ],
+    "sameAs": [
+        "https://www.youtube.com/@VistoraAI3D"
+    ],
+    "softwareVersion": "0.18 Beta"
+}
   </script>
 </head>
 
@@ -707,9 +714,7 @@
       <a href="#faq">FAQ</a>
     </nav>
 
-    <a class="btn small" href="https://github.com/robotand/ai-2d-to-3d-video-converter/releases/download/v0.17a-beta/VistoraAI3D_Pro_Setup_v0.17A_RC_FullAuto.exe">
-      Download Free Trial
-    </a>
+    <a class="btn small" href="#download">Download v0.18</a>
   </div>
 </header>
 
@@ -717,20 +722,19 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <div class="badge"><span class="dot"></span> Windows desktop app • Local processing</div>
+        <div class="badge"><span class="dot"></span> v0.18 Beta • Windows &amp; Linux • Local processing</div>
 
-        <h1><span class="gradient">AI 2D to 3D Video Converter for Windows</span></h1>
+        <h1><span class="gradient">AI 2D to 3D Video Converter for Windows &amp; Linux</span></h1>
 
         <p class="lead">
           Turn flat 2D video into immersive stereoscopic 3D for VR headsets,
-          3D projectors and 3D TVs — locally on your NVIDIA GPU PC.
+          3D projectors, 3D TVs and compatible AR glasses — locally on your NVIDIA GPU PC.
         </p>
 
         <div class="hero-actions">
-          <a class="btn" href="https://github.com/robotand/ai-2d-to-3d-video-converter/releases/download/v0.17a-beta/VistoraAI3D_Pro_Setup_v0.17A_RC_FullAuto.exe">
-            Download Free Trial
-          </a>
-          <a class="btn secondary" href="https://youtu.be/eYxquKr1FzU" target="_blank" rel="noopener">
+          <a class="btn" href="https://github.com/robotand/ai-2d-to-3d-video-converter/releases/download/v0.18-beta/VistoraAI3D_Pro_Setup_v0.18_Beta_Fix2.exe">Download for Windows</a>
+          <a class="btn secondary" href="https://github.com/robotand/ai-2d-to-3d-video-converter/releases/download/v0.18-beta/VistoraAI3D_Pro_v0.18_Linux.zip">Download for Linux</a>
+          <a class="btn secondary" href="https://youtu.be/wo-uFA7sjWI" target="_blank" rel="noopener">
             Watch Product Demo on YouTube
           </a>
         </div>
@@ -753,13 +757,7 @@
       </div>
 
       <div class="mockup">
-        <img src="assets/product-mockup.jpg?v=19j" alt="Vistora AI 3D Converter interface and 3D output visual">
-        <div class="mock-note">
-          <span>2D → 3D</span>
-          <span>AI conversion</span>
-          <span>VR / Projector / TV</span>
-          <span>OU / SBS</span>
-        </div>
+        <img src="assets/vistora-v018-thumbnail.jpg" alt="Vistora AI 3D v0.18 promotional artwork with robot emerging from a screen">
       </div>
     </div>
   </section>
@@ -769,7 +767,7 @@
       <div class="card">
         <div class="icon">⚡</div>
         <h3>Local AI conversion</h3>
-        <p>Your video is processed on your Windows PC instead of being uploaded to a cloud converter.</p>
+        <p>Your video is processed on your computer instead of being uploaded to a cloud converter.</p>
       </div>
 
       <div class="card">
@@ -787,7 +785,7 @@
       <div class="card">
         <div class="icon">🎚️</div>
         <h3>Depth control</h3>
-        <p>Use safer cinematic depth or a stronger 3D effect depending on the source and your preference.</p>
+        <p>Use cinematic depth controls, face protection and adjustable parallax depending on your source and preference.</p>
       </div>
     </div>
   </section>
@@ -796,7 +794,7 @@
     <div class="wrap">
       <div class="section-title">
         <h2>From 2D source to 3D output</h2>
-        <p>A straightforward desktop workflow for Windows users with an NVIDIA GPU and a compatible 3D playback device.</p>
+        <p>A straightforward desktop workflow for Windows and Linux users with an NVIDIA GPU and a compatible 3D playback device.</p>
       </div>
 
       <div class="grid steps">
@@ -812,7 +810,7 @@
 
         <div class="card step">
           <h3>Run local AI conversion</h3>
-          <p>The app estimates scene depth and creates stereoscopic left/right views.</p>
+          <p>The app estimates scene depth and creates stereoscopic left/right views. v0.18 also supports multiple audio tracks.</p>
         </div>
 
         <div class="card step">
@@ -831,12 +829,12 @@
       </div>
 
       <div class="demo-panel">
-        <a class="demo-preview" href="https://youtu.be/eYxquKr1FzU" target="_blank" rel="noopener" aria-label="Watch Vistora AI 3D product demo on YouTube">
-          <img src="assets/product-visual.jpg" alt="Vistora AI 3D product demo preview">
+        <a class="demo-preview" href="https://youtu.be/wo-uFA7sjWI" target="_blank" rel="noopener" aria-label="Watch Vistora AI 3D product demo on YouTube">
+          <img src="assets/vistora-v018-thumbnail.jpg" alt="Vistora AI 3D product demo preview">
           <div class="play-card"><span>▶</span> Product Demo</div>
           <div class="demo-caption">
-            <strong>See the app and conversion workflow</strong>
-            <em class="chip">YouTube • 57 sec</em>
+            <strong>English / Russian audio &amp; subtitles</strong>
+            <em class="chip">YouTube • 2 min</em>
           </div>
         </a>
 
@@ -844,11 +842,11 @@
           <h2>See the software. Then test the real 3D output.</h2>
           <p>
             The YouTube video is a <strong>product demonstration</strong> showing the Vistora AI 3D interface and workflow.
-            It is not intended to reproduce the stereoscopic 3D effect on a normal 2D screen.
+            Select English or Russian audio and subtitles in the YouTube player. The demonstration is not intended to reproduce the stereoscopic 3D effect on a normal 2D screen.
           </p>
 
           <div class="hero-actions">
-            <a class="btn secondary" href="https://youtu.be/eYxquKr1FzU" target="_blank" rel="noopener">
+            <a class="btn secondary" href="https://youtu.be/wo-uFA7sjWI" target="_blank" rel="noopener">
               Watch Product Demo on YouTube
             </a>
           </div>
@@ -876,14 +874,14 @@
     <div class="wrap">
       <div class="section-title">
         <h2>Supported 3D output formats</h2>
-        <p>Choose the format that matches your playback setup.</p>
+        <p>Choose the format that matches your playback setup. Full SBS and Full OU preserve full frame dimensions for each eye.</p>
       </div>
 
       <div class="grid formats">
         <div class="card format-card"><strong>Half-OU</strong><span>Half Over-Under</span></div>
-        <div class="card format-card"><strong>Full-OU</strong><span>Full Over-Under</span></div>
+        <div class="card format-card"><strong>Full-OU</strong><span>Full Over-Under · Full resolution per eye</span></div>
         <div class="card format-card"><strong>Half-SBS</strong><span>Half Side-by-Side</span></div>
-        <div class="card format-card"><strong>Full-SBS</strong><span>Full Side-by-Side</span></div>
+        <div class="card format-card"><strong>Full-SBS</strong><span>Full Side-by-Side · Full resolution per eye</span></div>
       </div>
     </div>
   </section>
@@ -907,9 +905,8 @@
             <li>Local AI conversion</li>
           </ul>
 
-          <a class="btn secondary" href="https://github.com/robotand/ai-2d-to-3d-video-converter/releases/download/v0.17a-beta/VistoraAI3D_Pro_Setup_v0.17A_RC_FullAuto.exe">
-            Download Free Trial
-          </a>
+          <a class="btn secondary" href="https://github.com/robotand/ai-2d-to-3d-video-converter/releases/download/v0.18-beta/VistoraAI3D_Pro_Setup_v0.18_Beta_Fix2.exe">Download for Windows</a>
+          <a class="btn secondary" href="https://github.com/robotand/ai-2d-to-3d-video-converter/releases/download/v0.18-beta/VistoraAI3D_Pro_v0.18_Linux.zip">Download for Linux</a>
         </div>
 
         <div class="card price-card highlight">
@@ -927,7 +924,7 @@
             Request Pro Early Access
           </a>
 
-          <p class="note">Current license and purchase information is provided after your request.</p>
+          <p class="note">Request information about Pro Early Access. Final commercial terms are not yet established.</p>
         </div>
       </div>
     </div>
@@ -944,11 +941,12 @@
         <div class="card">
           <h3>Recommended</h3>
           <ul class="list">
-            <li>Windows 10 / Windows 11</li>
+            <li>Windows 10 / Windows 11, or Linux (tested on Fedora)</li>
             <li>NVIDIA RTX GPU, 6 GB+ VRAM recommended</li>
-            <li>Recent NVIDIA driver</li>
-            <li>SSD recommended</li>
-            <li>VR headset, 3D projector or 3D TV for playback</li>
+            <li>NVIDIA driver with CUDA 12.1 support</li>
+            <li>SSD recommended; allow at least 12 GB for Windows setup plus temporary files and output</li>
+            <li>Internet access for initial dependency and model downloads</li>
+            <li>VR headset, AR glasses, 3D projector or 3D TV for playback</li>
           </ul>
         </div>
 
@@ -977,7 +975,7 @@
       <div class="faq">
         <details>
           <summary>Does Vistora AI 3D upload my video to the cloud?</summary>
-          <p>No. Conversion is performed locally on your Windows PC.</p>
+          <p>No. Conversion is performed locally on your computer.</p>
         </details>
 
         <details>
@@ -992,7 +990,7 @@
 
         <details>
           <summary>What hardware is recommended?</summary>
-          <p>Windows 10 or 11 with a modern NVIDIA GPU is recommended. An RTX-class GPU with 6 GB or more VRAM and an SSD will provide a better experience.</p>
+          <p>Windows 10/11 or Linux (tested on Fedora) with a compatible NVIDIA GPU is recommended. An RTX-class GPU with 6 GB or more VRAM and an SSD will provide a better experience.</p>
         </details>
 
         <details>
@@ -1011,15 +1009,14 @@
           Start with the Free Trial and test the converter on your own NVIDIA GPU PC and 3D playback setup.
         </p>
         <p class="note">
-          The Early Access installer may be unsigned, so Windows SmartScreen can display a warning.
-          Download only from the official Vistora AI 3D GitHub Release link on this page.
+          The Windows installer may be unsigned, so Windows SmartScreen can display a warning. Linux: extract the ZIP and follow the included README. Initial setup requires internet access.
+          Download only from the official Vistora AI 3D GitHub Release links on this page. <a href="https://github.com/robotand/ai-2d-to-3d-video-converter/releases/tag/v0.18-beta">Release notes and SHA-256 checksums</a>.
         </p>
       </div>
 
       <div class="cta-actions">
-        <a class="btn" href="https://github.com/robotand/ai-2d-to-3d-video-converter/releases/download/v0.17a-beta/VistoraAI3D_Pro_Setup_v0.17A_RC_FullAuto.exe">
-          Download Free Trial
-        </a>
+        <a class="btn" href="https://github.com/robotand/ai-2d-to-3d-video-converter/releases/download/v0.18-beta/VistoraAI3D_Pro_Setup_v0.18_Beta_Fix2.exe">Download for Windows</a>
+          <a class="btn secondary" href="https://github.com/robotand/ai-2d-to-3d-video-converter/releases/download/v0.18-beta/VistoraAI3D_Pro_v0.18_Linux.zip">Download for Linux</a>
 
         <a class="btn secondary" href="https://docs.google.com/forms/d/e/1FAIpQLSep_lDjYtmgQzmYCpA8bipaGjhKP7qb1rM2Rz321Yssmh3T3Q/viewform" target="_blank" rel="noopener">
           Request Pro Early Access
@@ -1038,7 +1035,9 @@
 
   <section class="section legal">
     <div class="wrap">
-      <p><strong>Early Access Notice:</strong> Vistora AI 3D Converter Pro is an Early Access Windows application. Results may vary depending on source video, GPU, settings and playback device.</p>
+      <p><strong>Early Access Notice:</strong> Vistora AI 3D Converter Pro is an Early Access Windows and Linux application. Results may vary depending on source video, GPU, settings and playback device.</p>
+      <p><strong>Privacy:</strong> Conversion runs locally. Initial setup downloads dependencies and model weights from third-party providers, which receive normal network request information. Diagnostic logs may contain local file paths, settings and errors. Offline activation stores license information locally.</p>
+      <p><strong>Third-party components:</strong> The converter uses Depth Anything V2 Small (Apache 2.0) and other open-source dependencies under their respective licenses. See the included notices. Beta testing terms apply; final commercial terms are not yet established.</p>
       <p><strong>SmartScreen Notice:</strong> The Early Access installer may be unsigned. Windows can show a warning until code signing is added.</p>
     </div>
   </section>
@@ -1046,7 +1045,7 @@
 
 <footer>
   <div class="wrap">
-    © 2026 Vistora AI 3D · AI 2D to 3D Video Converter for Windows ·
+    © 2026 Vistora AI 3D · AI 2D to 3D Video Converter for Windows &amp; Linux ·
     <a href="https://www.youtube.com/@VistoraAI3D" target="_blank" rel="noopener">YouTube</a>
   </div>
 </footer>
