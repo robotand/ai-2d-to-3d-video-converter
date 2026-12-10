@@ -1,0 +1,20 @@
+[
+  {
+    "date": "2026-12-10",
+    "counts": {
+      "Windows Fix2": 11,
+      "Windows Fix3": 0,
+      "Linux old": 4,
+      "Linux Fix3": 0
+    }
+  },
+  {
+    "date": "2026-12-10 10:11 EST",
+    "counts": {
+      "Windows Fix2": 11,
+      "Windows Fix3": 0,
+      "Linux old": 4,
+      "Linux Fix3": 0
+    }
+  }
+]
