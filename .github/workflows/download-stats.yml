@@ -1,0 +1,157 @@
+
+name: Vistora AI 3D Download Statistics
+
+on:
+  schedule:
+    - cron: '0 14 * * 4'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: download-statistics
+  cancel-in-progress: false
+
+jobs:
+  download-stats:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Collect download statistics
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 <<'PY'
+          import json
+          import os
+          import urllib.request
+          from pathlib import Path
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+
+          url = "https://api.github.com/repos/robotand/ai-2d-to-3d-video-converter/releases/tags/v0.18-beta"
+
+          files = {
+              "Windows Fix2": "VistoraAI3D_Pro_Setup_v0.18_Beta_Fix2.exe",
+              "Windows Fix3": "VistoraAI3D_Pro_Setup_v0.18_Beta_Fix3.exe",
+              "Linux old": "VistoraAI3D_Pro_v0.18_Linux.zip",
+              "Linux Fix3": "VistoraAI3D_Pro_v0.18_Linux_Fix3.zip"
+          }
+
+          baseline = {
+              "Windows Fix2": 11,
+              "Windows Fix3": 0,
+              "Linux old": 4,
+              "Linux Fix3": 0
+          }
+
+          request = urllib.request.Request(
+              url,
+              headers={
+                  "Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                  "Accept": "application/vnd.github+json",
+                  "User-Agent": "Vistora-Download-Monitor"
+              }
+          )
+
+          with urllib.request.urlopen(request, timeout=30) as response:
+              data = json.load(response)
+
+          assets = {
+              a["name"]: a["download_count"]
+              for a in data["assets"]
+          }
+
+          missing = [f for f in files.values() if f not in assets]
+
+          if missing:
+              raise RuntimeError("Missing files: " + ", ".join(missing))
+
+          current = {
+              label: assets[filename]
+              for label, filename in files.items()
+          }
+
+          folder = Path("statistics")
+          folder.mkdir(exist_ok=True)
+
+          history_file = folder / "downloads.json"
+
+          if history_file.exists():
+              history = json.loads(history_file.read_text())
+          else:
+              history = [{
+                  "date": "2026-12-10",
+                  "counts": baseline
+              }]
+
+          previous = history[-1]["counts"]
+
+          date = datetime.now(
+              ZoneInfo("America/Toronto")
+          ).strftime("%Y-%m-%d %H:%M %Z")
+
+          windows = current["Windows Fix2"] + current["Windows Fix3"]
+          linux = current["Linux old"] + current["Linux Fix3"]
+          total = windows + linux
+          fix3 = current["Windows Fix3"] + current["Linux Fix3"]
+
+          report = [
+              "# Vistora AI 3D — статистика скачиваний",
+              "",
+              f"Дата проверки: {date}",
+              "",
+              "| Версия | Скачивания | Прирост |",
+              "|---|---:|---:|"
+          ]
+
+          for name, count in current.items():
+              growth = count - previous[name]
+              report.append(f"| {name} | {count} | {growth:+d} |")
+
+          report.extend([
+              "",
+              f"- Windows всего: {windows}",
+              f"- Linux всего: {linux}",
+              f"- Актуальные Fix3: {fix3}",
+              f"- Общий итог: {total}",
+              f"- Общий прирост: {total - sum(previous.values()):+d}",
+              "",
+              "Скачивания не равны уникальным клиентам или продажам."
+          ])
+
+          history.append({
+              "date": date,
+              "counts": current
+          })
+
+          history_file.write_text(
+              json.dumps(history, indent=2),
+              encoding="utf-8"
+          )
+
+          result = "\n".join(report)
+
+          (folder / "latest-report.md").write_text(
+              result, encoding="utf-8"
+          )
+
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              summary.write(result)
+
+          print(result)
+          PY
+
+      - name: Save statistics
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add statistics/
+          if ! git diff --cached --quiet; then
+            git commit -m "Update download statistics"
+            git push
+          fi
